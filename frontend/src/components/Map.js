@@ -298,13 +298,14 @@ function Map({ issues, onMapClick, language, t, isAdmin }) {
           zoomControl: true
         }).setView([7.8731, 80.7718], 7.5);
         
-        // Add tile layer with proper attribution
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-          subdomains: 'abcd',
-          maxZoom: 18,
-          minZoom: 6
-        }).addTo(mapRef.current);
+        
+// Add OpenStreetMap tile layer
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19,
+  minZoom: 6,
+  subdomains: ['a', 'b', 'c']
+}).addTo(mapRef.current);
         
         // Add scale control
         L.control.scale({ metric: true, imperial: false, position: 'bottomleft' }).addTo(mapRef.current);
